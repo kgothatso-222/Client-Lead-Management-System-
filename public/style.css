@@ -1,0 +1,216 @@
+/* Theme colors and spacing variables used throughout the application. */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --primary: #2d6cdf;
+  --primary-dark: #214aa8;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #d1d5db;
+}
+
+/* Use border-box sizing everywhere for predictable layout behavior. */
+* {
+  box-sizing: border-box;
+}
+
+/* Body-level typography, background, and base text color. */
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Page header styling with a subtle gradient and centered text. */
+header {
+  background: linear-gradient(135deg, #2d6cdf 0%, #4b9bff 100%);
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2rem, 2.5vw, 3rem);
+}
+
+.hero p {
+  margin: 0.75rem auto 0;
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Main content width, centering, and spacing. */
+main {
+  max-width: 1100px;
+  margin: -2rem auto 2rem;
+  padding: 0 1rem 2rem;
+}
+
+/* Panel container for each section card. */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.06);
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Filter row layout inside the header. */
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Form field grouping and spacing. */
+.field-group {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Inputs, selects, and textareas share the same base styles. */
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  background: #fff;
+}
+
+/* Base button styling for both primary and secondary buttons. */
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.95rem 1.4rem;
+  font: 1rem ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+/* Primary action button styling. */
+button.primary {
+  background: var(--primary);
+  color: white;
+}
+
+/* Secondary action button styling. */
+button.secondary {
+  background: #eef2ff;
+  color: var(--primary-dark);
+}
+
+/* Grid layout for the list of leads. */
+.leads-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Card styling for each lead item. */
+.lead-card {
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  background: #fff;
+}
+
+.lead-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.lead-card h3 {
+  margin: 0;
+}
+
+/* Badge styling and status variations. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge.new {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.badge.contacted {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
+.badge.converted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Metadata display for each lead. */
+.lead-meta {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+
+.lead-card small {
+  display: block;
+  color: var(--muted);
+}
+
+/* Notes section styling inside each card. */
+.notes {
+  margin-top: 1rem;
+}
+
+.note-item {
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.75rem;
+  background: #f9fafb;
+}
+
+.note-item time {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+/* Note form inside the card for adding follow-up notes. */
+.note-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Responsive adjustments for larger screens. */
+@media (min-width: 768px) {
+  .panel {
+    padding: 2rem;
+  }
+
+  .lead-card {
+    padding: 1.5rem;
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple CRM</title>
+  <!-- Link to the main stylesheet for layout and UI styling. -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Application header with title and description. -->
+  <header>
+    <div class="hero">
+      <h1>Simple CRM</h1>
+      <p>Manage client leads, update status, and track follow-up notes.</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Form panel for creating a new lead. -->
+    <section class="panel">
+      <h2>Create New Lead</h2>
+      <form id="leadForm">
+        <div class="field-group">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required />
+        </div>
+        <div class="field-group">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+        </div>
+        <div class="field-group">
+          <label for="source">Source</label>
+          <input id="source" name="source" type="text" placeholder="Website contact form, referral, ad" required />
+        </div>
+        <div class="field-group">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="converted">Converted</option>
+          </select>
+        </div>
+        <button type="submit" class="primary">Add Lead</button>
+      </form>
+    </section>
+
+    <!-- Lead pipeline panel with status filtering and list container. -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Lead Pipeline</h2>
+        <div class="filter-row">
+          <label for="statusFilter">Filter by status:</label>
+          <select id="statusFilter">
+            <option value="all">All</option>
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="converted">Converted</option>
+          </select>
+        </div>
+      </div>
+      <!-- Container where lead cards are rendered by script.js. -->
+      <div id="leadsContainer" class="leads-grid"></div>
+    </section>
+  </main>
+
+  <!-- Main frontend script that handles lead CRUD and UI rendering. -->
+  <script src="script.js"></script>
+</body>
+</html>
